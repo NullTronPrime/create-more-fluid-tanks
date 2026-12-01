@@ -1,4 +1,4 @@
-package com.nulltronprime.createmorefluidtanks.compat;
+package com.nulltronprime.createmorefluidtanks.compat.mixin;
 
 import com.nulltronprime.createmorefluidtanks.blockEntity.MaterialFluidPipeBlockEntity;
 import de.devin.pipesnphysics.engine.net.PumpRangePayload;
