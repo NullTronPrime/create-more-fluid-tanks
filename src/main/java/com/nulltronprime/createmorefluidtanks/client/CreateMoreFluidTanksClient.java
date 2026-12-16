@@ -3,6 +3,7 @@ package com.nulltronprime.createmorefluidtanks.client;
 import com.nulltronprime.createmorefluidtanks.CreateMoreFluidTanks;
 import com.nulltronprime.createmorefluidtanks.registry.ModBlockEntityTypes;
 
+import net.createmod.ponder.foundation.PonderIndex;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -23,6 +24,7 @@ public class CreateMoreFluidTanksClient {
 
     private void clientSetup(final FMLClientSetupEvent event) {
         ModPartialModels.init();
+        PonderIndex.addPlugin(new MoreTanksPonderPlugin());
     }
 
     private void registerBERs(final EntityRenderersEvent.RegisterRenderers event) {

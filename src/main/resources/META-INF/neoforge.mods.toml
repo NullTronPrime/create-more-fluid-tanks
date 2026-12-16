@@ -17,6 +17,9 @@ license = "${mod_license}"
 [[mixins]]
     config = "${mod_id}.pnp_compat.mixins.json"
 
+[[mixins]]
+    config = "${mod_id}.aeronautics_compat.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId = "neoforge"
     type = "required"

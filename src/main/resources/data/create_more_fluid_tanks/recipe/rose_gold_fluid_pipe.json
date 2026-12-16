@@ -1,13 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "RRR",
-    "RBR",
-    "RRR"
+    "RGR",
+    "GBG",
+    "RGR"
   ],
   "key": {
     "R": {
-      "tag": "c:ingots/rose_gold"
+      "item": "create:rose_quartz"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
     },
     "B": {
       "item": "create_more_fluid_tanks:brass_fluid_pipe"
@@ -15,6 +18,6 @@
   },
   "result": {
     "id": "create_more_fluid_tanks:rose_gold_fluid_pipe",
-    "count": 1
+    "count": 4
   }
 }
