@@ -4,6 +4,7 @@
     "compatibilityLevel": "JAVA_21",
     "refmap": "create_more_fluid_tanks.refmap.json",
     "mixins": [
+        "BlockEntityRenderDispatcherMixin",
         "BoilerDataMixin",
         "FluidNetworkMixin",
         "FluidStackMixin",
@@ -13,11 +14,15 @@
         "FluidTankMixin",
         "FluidTankModelMixin",
         "FluidTankShapeMixin",
+        "LevelChunkTickerAccessor",
+        "LevelChunkTickerMixin",
         "ModTankBEMoreGlassMixin",
         "PumpBlockEntityMixin",
+        "SmartBlockEntityAccessor",
         "SmartBlockEntityTickerMixin",
         "SteamEngineBlockEntityMixin",
-        "TankFieldAccessor"
+        "TankFieldAccessor",
+        "TankTickMixin"
     ],
     "minVersion": "0.8"
 }

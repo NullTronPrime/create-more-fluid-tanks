@@ -98,7 +98,7 @@ public class SilverFluidTankBlockEntity extends FluidTankBlockEntity {
 
     @Override
     protected SmartFluidTank createInventory() {
-        return new SmartFluidTank(getPerBlockCapacity(), this::onFluidStackChanged);
+        return new TrackedFluidTank(getPerBlockCapacity(), this::onFluidStackChanged, this);
     }
 
     @Override
@@ -234,13 +234,26 @@ public class SilverFluidTankBlockEntity extends FluidTankBlockEntity {
         sendData();
     }
 
-    private static String fmt(long mb) {
-        if (mb >= 10_000_000) {
-            String s = String.format("%,.3f", mb / 1000.0);
-            s = s.replaceAll("0+$", "").replaceAll("\\.$", "");
-            return s + " B";
-        }
+    private static String fmt(long mb, long capacity) {
+        if (capacity >= 1_000_000_000L)
+            return formatScaled(mb / 1_000_000_000.0) + " MB";
+        if (capacity >= 1_000L)
+            return formatScaled(mb / 1_000.0) + " B";
         return String.format("%,d", mb) + " mB";
+    }
+
+    private static String formatScaled(double value) {
+        if (value == 0)
+            return "0";
+        double abs = Math.abs(value);
+        if (abs >= 1)
+            return String.format("%,.1f", value);
+        int decimals = 0;
+        while (abs < 1 && decimals < 12) {
+            abs *= 10;
+            decimals++;
+        }
+        return String.format("%,." + decimals + "f", value);
     }
 
     @Override
@@ -272,16 +285,17 @@ public class SilverFluidTankBlockEntity extends FluidTankBlockEntity {
                 .forGoggles(tooltip, 1);
 
             CreateLang.builder()
-                .add(Component.literal(fmt(actualAmount)).withStyle(ChatFormatting.GOLD))
+                .add(Component.literal(fmt(actualAmount, actualCapacity)).withStyle(ChatFormatting.GOLD))
                 .text(ChatFormatting.GRAY, " / ")
-                .add(Component.literal(fmt(actualCapacity)).withStyle(ChatFormatting.DARK_GRAY))
+                .add(Component.literal(fmt(actualCapacity, actualCapacity)).withStyle(ChatFormatting.DARK_GRAY))
                 .forGoggles(tooltip, 1);
         } else {
             CreateLang.translate("gui.goggles.fluid_container.capacity")
-                .add(Component.literal(fmt(actualCapacity)).withStyle(ChatFormatting.GOLD))
+                .add(Component.literal(fmt(actualCapacity, actualCapacity)).withStyle(ChatFormatting.GOLD))
                 .style(ChatFormatting.GRAY)
                 .forGoggles(tooltip, 1);
         }
+        TankFlowTracker.addTooltipRows(tooltip, controllerBE);
         return true;
     }
 }

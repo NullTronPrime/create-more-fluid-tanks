@@ -55,5 +55,10 @@
   "create_more_fluid_tanks.ponder.encased_fluid_pipe.header": "Encasing Fluid Pipes",
   "create_more_fluid_tanks.ponder.encased_fluid_pipe.text_1": "Copper Casing can be used to decorate Fluid Pipes",
   "create_more_fluid_tanks.ponder.encased_fluid_pipe.text_2": "Aside from being concealed, Encased Pipes are locked into their connectivity state",
-  "create_more_fluid_tanks.ponder.encased_fluid_pipe.text_3": "It will no longer react to any neighbouring blocks being added or removed"
+  "create_more_fluid_tanks.ponder.encased_fluid_pipe.text_3": "It will no longer react to any neighbouring blocks being added or removed",
+  "create_more_fluid_tanks.tooltip.flow_in": "In: %s",
+  "create_more_fluid_tanks.tooltip.flow_out": "Out: %s",
+  "create_more_fluid_tanks.tooltip.time_to_full": "Full in: %s",
+  "create_more_fluid_tanks.tooltip.time_to_empty": "Empty in: %s",
+  "create_more_fluid_tanks.tooltip.time_to_full_never": "Full in: never"
 }
