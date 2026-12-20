@@ -15,9 +15,20 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 @JeiPlugin
 public class CMoreTanksJEI implements IModPlugin {
+
+    private IJeiRuntime runtime;
+    private boolean hidden;
+
+    public CMoreTanksJEI() {
+        NeoForge.EVENT_BUS.addListener(this::onClientTick);
+        NeoForge.EVENT_BUS.addListener(this::onRecipesUpdated);
+    }
 
     @Override
     public net.minecraft.resources.ResourceLocation getPluginUid() {
@@ -26,14 +37,29 @@ public class CMoreTanksJEI implements IModPlugin {
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
-        IRecipeManager recipeManager = jeiRuntime.getRecipeManager();
+        runtime = jeiRuntime;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) {
-            CreateMoreFluidTanks.LOGGER.warn("JEI plugin: no level available, skipping recipe hide");
-            return;
-        }
+        if (mc.level != null)
+            tryHideRecipes(mc.level.getRecipeManager());
+    }
 
-        RecipeManager vanilla = mc.level.getRecipeManager();
+    private void onClientTick(ClientTickEvent.Post event) {
+        if (hidden || runtime == null)
+            return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level != null)
+            tryHideRecipes(mc.level.getRecipeManager());
+    }
+
+    private void onRecipesUpdated(RecipesUpdatedEvent event) {
+        hidden = false;
+        tryHideRecipes(event.getRecipeManager());
+    }
+
+    private void tryHideRecipes(RecipeManager vanilla) {
+        if (hidden || runtime == null || vanilla == null)
+            return;
+        IRecipeManager recipeManager = runtime.getRecipeManager();
         List<RecipeHolder<CraftingRecipe>> toHide = new ArrayList<>();
 
         addIfCrafting(vanilla, CreateMoreFluidTanks.id("amethyst_fluid_tank"), toHide);
@@ -42,6 +68,7 @@ public class CMoreTanksJEI implements IModPlugin {
         if (!toHide.isEmpty()) {
             CreateMoreFluidTanks.LOGGER.info("Hiding {} amethyst recipes from JEI", toHide.size());
             recipeManager.hideRecipes(RecipeTypes.CRAFTING, toHide);
+            hidden = true;
         }
     }
 

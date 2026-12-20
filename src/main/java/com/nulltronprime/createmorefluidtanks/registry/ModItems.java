@@ -71,4 +71,9 @@ public class ModItems {
             () -> new BlockItem(ModBlocks.AMETHYST_FLUID_PIPE.get(),
                     new Item.Properties())
     );
+
+    public static final DeferredItem<Item> SILVER_INGOT = ITEMS.register(
+            "silver_ingot",
+            () -> new Item(new Item.Properties())
+    );
 }
