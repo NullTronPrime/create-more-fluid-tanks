@@ -37,6 +37,7 @@ public class AmethystFluidTankBlockEntity extends FluidTankBlockEntity {
     private static final int MAX_TANK_SIZE = 21;
     private static final int CAPACITY_MULTIPLIER = 8;
     private static final float HEAT_MULTIPLIER = 0.4f;
+    private static final float SU_PENALTY = 0.7f;
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(
@@ -61,12 +62,12 @@ public class AmethystFluidTankBlockEntity extends FluidTankBlockEntity {
 
     public AmethystFluidTankBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
-        boiler = new ModBoilerData(HEAT_MULTIPLIER);
+        boiler = new ModBoilerData(HEAT_MULTIPLIER, SU_PENALTY);
     }
 
     public AmethystFluidTankBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.AMETHYST_FLUID_TANK.get(), pos, state);
-        boiler = new ModBoilerData(HEAT_MULTIPLIER);
+        boiler = new ModBoilerData(HEAT_MULTIPLIER, SU_PENALTY);
     }
 
     @Override

@@ -25,18 +25,9 @@ public class SteamEngineBlockEntityMixin {
     private float onEngineEfficiencyClamp(float value, float min, float max) {
         SteamEngineBlockEntity self = (SteamEngineBlockEntity) (Object) this;
         FluidTankBlockEntity tank = self.getTank();
-        if (tank == null || !(tank.boiler instanceof ModBoilerData boiler))
+        if (tank == null || !(tank.boiler instanceof ModBoilerData))
             return Mth.clamp(value, min, max);
-        float heatMultiplier = boiler.getHeatMultiplier();
-        if (boiler.isPassive(tank.getTotalTankSize()))
-            return Mth.clamp(Math.min(heatMultiplier, value), min, max);
-        int attachedEngines = boiler.attachedEngines;
-        if (attachedEngines <= 0)
-            return Mth.clamp(value, min, max);
-        float boilerLevel = Math.min(boiler.activeHeat,
-                Math.min(boiler.getMaxHeatLevelForWaterSupply(),
-                        boiler.getMaxHeatLevelForBoilerSize(tank.getTotalTankSize())));
-        return Math.min(heatMultiplier, boilerLevel / attachedEngines);
+        return value;
     }
 
     @Inject(method = "isValid", at = @At("HEAD"), cancellable = true)

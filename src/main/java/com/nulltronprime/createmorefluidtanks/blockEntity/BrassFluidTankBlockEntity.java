@@ -37,6 +37,7 @@ public class BrassFluidTankBlockEntity extends FluidTankBlockEntity {
     private static final int MAX_TANK_SIZE = 5;
     private static final int CAPACITY_MULTIPLIER = 2;
     private static final float HEAT_MULTIPLIER = 1.75f;
+    private static final float SU_PENALTY = 1f;
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(
@@ -61,12 +62,12 @@ public class BrassFluidTankBlockEntity extends FluidTankBlockEntity {
 
     public BrassFluidTankBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
-        boiler = new ModBoilerData(HEAT_MULTIPLIER);
+        boiler = new ModBoilerData(HEAT_MULTIPLIER, SU_PENALTY);
     }
 
     public BrassFluidTankBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.BRASS_FLUID_TANK.get(), pos, state);
-        boiler = new ModBoilerData(HEAT_MULTIPLIER);
+        boiler = new ModBoilerData(HEAT_MULTIPLIER, SU_PENALTY);
     }
 
     @Override

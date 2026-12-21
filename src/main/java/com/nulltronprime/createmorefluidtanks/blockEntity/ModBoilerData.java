@@ -10,9 +10,11 @@ import net.minecraft.world.level.block.state.BlockState;
 public class ModBoilerData extends BoilerData {
 
     private final float heatMultiplier;
+    private final float suPenalty;
 
-    public ModBoilerData(float heatMultiplier) {
+    public ModBoilerData(float heatMultiplier, float suPenalty) {
         this.heatMultiplier = heatMultiplier;
+        this.suPenalty = suPenalty;
     }
 
     public float getHeatMultiplier() {
@@ -29,6 +31,7 @@ public class ModBoilerData extends BoilerData {
         int prevActive = activeHeat;
         passiveHeat = false;
         activeHeat = 0;
+        float totalHeat = 0;
 
         for (int xOffset = 0; xOffset < controller.getWidth(); xOffset++) {
             for (int zOffset = 0; zOffset < controller.getWidth(); zOffset++) {
@@ -38,13 +41,34 @@ public class ModBoilerData extends BoilerData {
                 if (heat == 0) {
                     passiveHeat = true;
                 } else if (heat > 0) {
-                    activeHeat += Math.round(heat * heatMultiplier);
+                    totalHeat += heat;
                 }
             }
         }
 
+        activeHeat = Math.round(totalHeat * heatMultiplier);
         passiveHeat &= activeHeat == 0;
 
         return prevActive != activeHeat || prevPassive != passiveHeat;
+    }
+
+    @Override
+    public float getEngineEfficiency(int boilerSize) {
+        if (isPassive(boilerSize))
+            return super.getEngineEfficiency(boilerSize);
+        if (activeHeat == 0)
+            return 0;
+        if (attachedEngines <= 0)
+            return super.getEngineEfficiency(boilerSize);
+        int boilerLevel = Math.min(activeHeat,
+                Math.min(getMaxHeatLevelForWaterSupply(), getMaxHeatLevelForBoilerSize(boilerSize)));
+        double baseSu;
+        if (boilerLevel <= 20) {
+            baseSu = boilerLevel * 16384.0;
+        } else {
+            baseSu = 327680.0 + 327680.0 * Math.log(boilerLevel / 20.0);
+            baseSu = 327680.0 + suPenalty * (baseSu - 327680.0);
+        }
+        return Math.min(heatMultiplier, (float) (baseSu / 16384.0 / attachedEngines));
     }
 }
